@@ -28,15 +28,15 @@ function language(lang){
   const en=lang==='en';
   root.lang=en?'en':'zh-CN';
   document.title=en?'Wei Wang | Fudan University':'王唯 | 复旦大学';
-  all('[data-en]').forEach(el=>{
-    if(!el.dataset.zh)el.dataset.zh=el.textContent;
+  all('[data-zh]').forEach(el=>{
+    if(!el.dataset.en)el.dataset.en=el.textContent;
     el.textContent=en?el.dataset.en:el.dataset.zh;
   });
   all('.languages button').forEach(b=>b.setAttribute('aria-pressed',b.value===lang));
   theme(read('academicTheme')==='dark');
   active();
 }
-all('.languages button').forEach(b=>b.onclick=()=>{store('weiLang',b.value);language(b.value)});
+all('.languages button').forEach(b=>b.onclick=()=>language(b.value));
 $('.mode').onclick=()=>{
   const dark=!root.classList.contains('dark');
   store('academicTheme',dark?'dark':'light');theme(dark)
@@ -47,10 +47,49 @@ for(const dialog of all('dialog')){
   dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
 }
 for(const link of all('article a')){link.target='_blank';link.rel='noopener'}
-language(read('weiLang')==='en'?'en':'zh');
+language('en');
 addEventListener('scroll',active,{passive:true});
 addEventListener('resize',active);
 addEventListener('hashchange',active);
+
+// Keep content visible without JS and when the visitor prefers reduced motion.
+function setupReveals(){
+  if(!('IntersectionObserver' in window))return;
+  const targets=all('.portrait, .info > *, main h2, #about > p, #research article, .talk, #honors li, footer');
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const reveal=el=>{
+    el.classList.remove('pending');
+    el.classList.add('arriving');
+  };
+  const observer=new IntersectionObserver(entries=>{
+    let index=0;
+    for(const {target,isIntersecting} of entries){
+      if(!isIntersecting||!target.classList.contains('pending'))continue;
+      target.style.setProperty('--delay',Math.min(index++,5)*65+'ms');
+      reveal(target);
+    }
+  },{rootMargin:'0px 0px -16px 0px'});
+  // Re-arm only once the entire item is well outside the screen.
+  const reset=new IntersectionObserver(entries=>{
+    for(const {target,isIntersecting} of entries){
+      if(isIntersecting||target.matches(':focus-within'))continue;
+      target.classList.remove('arriving');
+      target.classList.add('pending');
+    }
+  },{rootMargin:'90px 0px'});
+  function configure(){
+    observer.disconnect();reset.disconnect();
+    for(const el of targets){
+      el.classList.remove('pending','arriving');
+      if(motion.matches)continue;
+      el.classList.add('pending');
+      observer.observe(el);reset.observe(el);
+    }
+  }
+  configure();
+  motion.addEventListener('change',configure);
+}
+setupReveals();
 
 // Each preview loads only the selected slide.
 const reader=$('#reader'),stage=$('#stage'),slide=$('#slide'),pageBox=$('#controls input');
