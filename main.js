@@ -67,6 +67,8 @@ function followProject(){
   if(a){setProject(a,true);requestAnimationFrame(()=>a.scrollIntoView({behavior:'instant'}))}
 }
 addEventListener('hashchange',followProject);followProject();
+// Resolve initial panel heights before enabling user-triggered transitions.
+requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.add('projects-ready')));
 const picture=$('#picture');let photos=[],photoIndex=0;
 function displayImage(delta){
   photoIndex=(photoIndex+delta+photos.length)%photos.length;

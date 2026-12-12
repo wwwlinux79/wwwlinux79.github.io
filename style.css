@@ -102,6 +102,7 @@ li span{grid-column:2;color:var(--muted);font-size:.94rem}
 @media(max-height:480px){#reader .toolbar{padding:0 8px}#talkname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#controls{padding:0}#videoNote{display:none}#slide{max-height:calc(96dvh - 84px)}}
 
 /* Projects */
+html:not(.projects-ready) .project-body{transition:none}
 #research{--wash:#f2f6fa;--rule:#c4d5e5;--radius:7px}
 .dark #research{--wash:#202a33;--rule:#40596d}
 #research article{position:relative;scroll-margin-top:20px}
