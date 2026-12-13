@@ -13,8 +13,13 @@ document.addEventListener('click',e=>{if(!toggle.contains(e.target))navigation(f
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){navigation(false);toggle.focus()}});
 function active(){
   $('header').classList.toggle('scrolled',scrollY>5);
-  const atBottom=scrollY+innerHeight>=document.documentElement.scrollHeight-2;
-  const id=atBottom?(location.hash==='#talks'&&$('#talks').getBoundingClientRect().top>=55?'talks':'honors'):all('main section').filter(s=>s.getBoundingClientRect().top<=110).pop()?.id||'home';
+  const end=document.querySelector("footer");
+  const atBottom=scrollY+innerHeight>=end.offsetTop+end.offsetHeight-2;
+  const sections=all('main section');
+  const selected=sections.find(s=>'#'+s.id===location.hash);
+  const id=atBottom
+    ? (selected && selected.getBoundingClientRect().top>=55 ? selected.id : 'running')
+    : sections.filter(s=>s.getBoundingClientRect().top<=110).pop()?.id||'home';
   for(const link of all('nav a')){
     if(link.hash==='#'+id)link.setAttribute('aria-current','location');
     else link.removeAttribute('aria-current');
@@ -131,7 +136,7 @@ addEventListener('hashchange',active);
 // Keep content visible without JS and when the visitor prefers reduced motion.
 function setupReveals(){
   if(!('IntersectionObserver' in window))return;
-  const targets=all('.portrait, .info > *, main h2, #about > p, #research article, .talk, #honors li, footer');
+  const targets=all('.portrait, .info > *, main h2, #about > p, #research article, .talk, #honors li, #running li, footer');
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const reveal=el=>{
     el.classList.remove('pending');
