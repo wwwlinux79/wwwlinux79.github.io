@@ -40,7 +40,7 @@ article .links{font-size:1rem;margin-top:3px}
 ul{list-style:none;padding:0}
 #running .years{display:flex;gap:5px;grid-row:span 2;flex-direction:column}
 @media(min-width:721px){
-  #running li{grid-template-columns:114px 1fr auto}
+  #honors li,#running li{grid-template-columns:114px 1fr auto}
   #running .years{flex-direction:row;gap:0;grid-row:auto}
   #running .years time+time:before{content:", "}
   :lang(zh-CN) #running .years time+time:before{content:"、"}
@@ -82,6 +82,7 @@ body,article p,.scores{font-size:1rem}
 h2,html[lang=en] h2{font-size:1.67rem;margin-bottom:14px}
 article h3{font-size:1.12rem}section+section{padding-bottom:36px}
 li{grid-template-columns:42px 1fr;gap:1px 12px;margin:14px 0;line-height:1.6}
+#honors time:has(wbr){font-size:.89rem;grid-row:span 2}
 li span{grid-column:2;color:var(--muted);font-size:.94rem}
 }
 #talks{scroll-margin-top:22px}
