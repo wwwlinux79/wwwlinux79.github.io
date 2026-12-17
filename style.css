@@ -38,12 +38,12 @@ article h3{font-size:1.23rem;font-weight:550;margin-bottom:5px}
 article p{font-size:1.025rem}
 article .links{font-size:1rem;margin-top:3px}
 ul{list-style:none;padding:0}
-#running .years{display:flex;gap:5px;grid-row:span 2;flex-direction:column}
+:is(#running,#honors) .years{display:flex;gap:5px;grid-row:span 2;flex-direction:column}
 @media(min-width:721px){
   #honors li,#running li{grid-template-columns:114px 1fr auto}
-  #running .years{flex-direction:row;gap:0;grid-row:auto}
-  #running .years time+time:before{content:", "}
-  :lang(zh-CN) #running .years time+time:before{content:"、"}
+  :is(#running,#honors) .years{flex-direction:row;gap:0;grid-row:auto}
+  :is(#running,#honors) .years time+time:before{content:", "}
+  :lang(zh-CN) :is(#running,#honors) .years time+time:before{content:"、"}
 }
 @media(min-width:721px) and (max-width:960px){
   header .bar{gap:15px}header nav{gap:15px}
